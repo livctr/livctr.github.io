@@ -3,9 +3,9 @@ const posts = [
     title: "Qwen3-VL Video Pre-Processing Guide",
     date: "March 11, 2026",
     description:
-      "Reference for video pre-processing (frame sampling and resizing) when running inference with Qwen3-VL and Qwen3.5-VL, covering both HuggingFace Transformers and vLLM. Open up the Jupyter notebook in the link.",
-    href: "https://github.com/livctr/qwen3-video-inference/tree/main",
-    external: true,
+      "Reference for video pre-processing (frame sampling and resizing) when running inference with Qwen3-VL and Qwen3.5-VL, covering both HuggingFace Transformers and vLLM. The full Jupyter notebook, rendered here.",
+    href: "/blog/qwen3-vl-video",
+    external: false,
   },
 ];
 
@@ -13,9 +13,9 @@ export default function Blog() {
   return (
     <section id="blog" className="main--section blog--list--section">
       <nav className="content--nav">
-        <a href="/" className="content--nav--link">← home</a>
+        <a href="/" className="content--nav--link">← Home</a>
       </nav>
-      <h1 className="blog--list--heading">Blog</h1>
+      <h1 className="blog--list--heading">Writing</h1>
       <ul className="blog--list">
         {posts.map((post) => (
           <li key={post.href} className="blog--list--item">
