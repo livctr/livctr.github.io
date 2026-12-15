@@ -204,47 +204,26 @@ strong {
 
 /* ---------- About ---------- */
 
-/* ---------- Blog list ---------- */
+/* ---------- Projects ---------- */
 
-.blog--list--heading {
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 1.25rem;
-}
-
-.blog--list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.blog--list--item {
-  margin-bottom: 1.5rem;
-}
-
-.blog--list--meta {
-  display: flex;
+/* Dates in their own column, so they line up instead of trailing off the end
+   of each description. Baseline alignment pins each date to its first line. */
+.project {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  column-gap: 0.75rem;
   align-items: baseline;
-  gap: 0.75rem;
-  flex-wrap: wrap;
 }
 
-.blog--list--title {
-  font-weight: 600;
+.project + .project {
+  margin-top: 0.9rem;
 }
 
-.blog--list--date {
+.project--date {
   color: var(--faint);
-  font-size: 0.9rem;
-}
-
-.blog--list--desc {
-  color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* ---------- Markdown ---------- */

@@ -26,7 +26,6 @@ function Header() {
         >
           LinkedIn
         </a>
-        <a href="/blog">Writing</a>
       </p>
     </header>
   );
