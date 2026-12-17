@@ -73,13 +73,23 @@ strong {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--figure);
   gap: var(--gutter);
-  /* The figure stands on the last line of text. */
-  align-items: end;
+  align-items: start;
 }
 
 .col--text {
   min-width: 0;
   max-width: var(--measure);
+}
+
+/* The figure spans the bio: raised hand level with its first line, feet on its
+   last, so it still stands on a line of text, as it did when it sat on the
+   page's last line, but now on screen at first load on any desktop window and
+   unmoved however long the project list grows. The offset clears the header;
+   the SVG's own ~77px of headroom above the hand does the rest. The feet land
+   on the last line only while the bio runs 11 lines at the measure (checked
+   in a far wider font too): re-check after rewriting it. */
+.col--figure {
+  margin-top: 4rem;
 }
 
 .main--section--container {
@@ -494,6 +504,11 @@ strong {
 
   .col--text {
     max-width: none;
+  }
+
+  /* One column: the figure follows the text, and the gap is enough. */
+  .col--figure {
+    margin-top: 0;
   }
 }
 

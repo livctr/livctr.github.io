@@ -12,6 +12,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * skeleton is within a hair of that pose, the joints are snapped exactly onto
  * it and the animation frame loop is cancelled, so an untouched page costs
  * nothing and shows no motion at all.
+ *
+ * A mouse passing near the figure, within HOVER_RADIUS of any joint or bone,
+ * pushes the nearby joints gently away from it, so the skeleton shies from the
+ * cursor and wobbles as it sweeps through. Hovering never changes the pose; a
+ * cursor that stops still leaves the figure held a little off its rest pose,
+ * and the frame loop stops there too until the cursor moves again.
  */
 
 // --- COCO-17 ---------------------------------------------------------------
@@ -123,7 +129,22 @@ const DT = 1 / 120;
 const MAX_FRAME = 1 / 20;
 const SETTLED_POS = 0.05;
 const SETTLED_VEL = 0.05;
+// Net force left on a joint at a held (hovered) equilibrium; the same slack in
+// position as SETTLED_POS.
+const SETTLED_FORCE = STIFFNESS * SETTLED_POS;
 const MAX_RELEASE_VEL = 900;
+
+// --- Hover -----------------------------------------------------------------
+// A cursor within HOVER_RADIUS of a bone pushes that bone's endpoints straight
+// away from it. Over the middle half of the bone both ends take the full push,
+// so the bone shifts as a whole; toward one end the far joint's share tapers
+// to nothing. The push fades as (1 - d/R)^2, so it is zero at the edge of the
+// radius and the figure never pops as the cursor crosses it. A cursor right on
+// a joint holds it about 3 units (~6px) off rest, inside the 6.5-unit hit
+// disc, so a joint still stays under the cursor that reaches for it.
+
+const HOVER_RADIUS = 14; // figure units, ~30px at the default width
+const HOVER_FORCE = 1400;
 
 export default function PoseFigure() {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -143,6 +164,13 @@ export default function PoseFigure() {
   const dragVelRef = useRef<Vec>([0, 0]);
   const lastMoveRef = useRef<{ x: number; y: number; t: number } | null>(null);
   const dampingRef = useRef(DAMPING);
+  // The mouse, in client pixels, and the same point in figure units as of the
+  // current frame. Kept in client pixels between frames so the figure still
+  // reacts correctly if the page scrolls under a cursor that has not moved.
+  const hoverClientRef = useRef<{ x: number; y: number } | null>(null);
+  const hoverRef = useRef<Vec | null>(null);
+  const hoverActiveRef = useRef(false);
+  const residualRef = useRef(0);
   const rafRef = useRef<number | null>(null);
   const prevRef = useRef(0);
   const accRef = useRef(0);
@@ -181,17 +209,71 @@ export default function PoseFigure() {
       fx[b] -= BONE_STIFFNESS * dx;
       fy[b] -= BONE_STIFFNESS * dy;
     }
+
+    // Each joint takes the strongest push of the bones it belongs to, not the
+    // sum, so a joint where four bones meet is pushed no harder than the
+    // middle of a single bone.
+    const hover = dragIndex < 0 ? hoverRef.current : null;
+    let hovered = false;
+    if (hover) {
+      const [cx, cy] = hover;
+      const push = new Float64Array(N);
+      const ux = new Float64Array(N);
+      const uy = new Float64Array(N);
+      for (let e = 0; e < EDGES.length; e++) {
+        const [a, b] = EDGES[e];
+        const ex = pos[b][0] - pos[a][0];
+        const ey = pos[b][1] - pos[a][1];
+        const len2 = ex * ex + ey * ey;
+        const t =
+          len2 > 1e-9
+            ? Math.max(
+                0,
+                Math.min(1, ((cx - pos[a][0]) * ex + (cy - pos[a][1]) * ey) / len2),
+              )
+            : 0;
+        const dx = pos[a][0] + t * ex - cx;
+        const dy = pos[a][1] + t * ey - cy;
+        const d = Math.hypot(dx, dy);
+        if (d >= HOVER_RADIUS || d < 1e-6) continue;
+        const k = 1 - d / HOVER_RADIUS;
+        const f = HOVER_FORCE * k * k;
+        const fa = f * Math.min(1, 2 * (1 - t));
+        const fb = f * Math.min(1, 2 * t);
+        if (fa > push[a]) {
+          push[a] = fa;
+          ux[a] = dx / d;
+          uy[a] = dy / d;
+        }
+        if (fb > push[b]) {
+          push[b] = fb;
+          ux[b] = dx / d;
+          uy[b] = dy / d;
+        }
+      }
+      for (let i = 0; i < N; i++) {
+        if (push[i] === 0) continue;
+        hovered = true;
+        fx[i] += push[i] * ux[i];
+        fy[i] += push[i] * uy[i];
+      }
+    }
+    hoverActiveRef.current = hovered;
+
+    let residual = 0;
     for (let i = 0; i < N; i++) {
       if (i === dragIndex) {
         vel[i][0] = 0;
         vel[i][1] = 0;
         continue;
       }
+      residual = Math.max(residual, Math.hypot(fx[i], fy[i]));
       vel[i][0] += fx[i] * dt;
       vel[i][1] += fy[i] * dt;
       pos[i][0] += vel[i][0] * dt;
       pos[i][1] += vel[i][1] * dt;
     }
+    residualRef.current = residual;
   }, []);
 
   const settled = useCallback(() => {
@@ -201,6 +283,18 @@ export default function PoseFigure() {
     for (let i = 0; i < N; i++) {
       if (Math.abs(pos[i][0] - rest[i][0]) > SETTLED_POS) return false;
       if (Math.abs(pos[i][1] - rest[i][1]) > SETTLED_POS) return false;
+      if (Math.abs(vel[i][0]) > SETTLED_VEL) return false;
+      if (Math.abs(vel[i][1]) > SETTLED_VEL) return false;
+    }
+    return true;
+  }, []);
+
+  /** At rest under a still cursor: nothing moving, every force balanced, but
+   *  the balance point is off the rest pose, so it must not be snapped to. */
+  const held = useCallback(() => {
+    if (residualRef.current > SETTLED_FORCE) return false;
+    const vel = velRef.current;
+    for (let i = 0; i < N; i++) {
       if (Math.abs(vel[i][0]) > SETTLED_VEL) return false;
       if (Math.abs(vel[i][1]) > SETTLED_VEL) return false;
     }
@@ -234,46 +328,6 @@ export default function PoseFigure() {
     rafRef.current = null;
   }, []);
 
-  const tick = useCallback(
-    (time: number) => {
-      const prev = prevRef.current || time;
-      prevRef.current = time;
-      const frame = Math.min((time - prev) / 1000, MAX_FRAME);
-
-      accRef.current += frame;
-      while (accRef.current >= DT) {
-        integrate(DT);
-        accRef.current -= DT;
-      }
-
-      // Nothing is being held and the wobble has died out: land exactly on the
-      // rest pose and give the frame loop back.
-      if (dragRef.current === null && settled()) {
-        const rest = restRef.current;
-        for (let i = 0; i < N; i++) {
-          posRef.current[i] = [rest[i][0], rest[i][1]];
-          velRef.current[i] = [0, 0];
-        }
-        paint();
-        rafRef.current = null;
-        return;
-      }
-
-      paint();
-      rafRef.current = requestAnimationFrame(tick);
-    },
-    [integrate, settled, paint],
-  );
-
-  const start = useCallback(() => {
-    if (rafRef.current !== null) return;
-    prevRef.current = 0;
-    accRef.current = 0;
-    rafRef.current = requestAnimationFrame(tick);
-  }, [tick]);
-
-  useEffect(() => stop, [stop]);
-
   /** Cursor position in figure units. Unbounded — a keypoint can be pulled
    *  anywhere on screen, well outside the figure's own box. */
   const toSvg = useCallback((clientX: number, clientY: number): Vec | null => {
@@ -284,6 +338,64 @@ export default function PoseFigure() {
     const pt = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
     return [pt.x, pt.y];
   }, []);
+
+  const tick = useCallback(
+    (time: number) => {
+      const prev = prevRef.current || time;
+      prevRef.current = time;
+      const frame = Math.min((time - prev) / 1000, MAX_FRAME);
+
+      const client = hoverClientRef.current;
+      hoverRef.current = client ? toSvg(client.x, client.y) : null;
+
+      accRef.current += frame;
+      let stepped = false;
+      while (accRef.current >= DT) {
+        integrate(DT);
+        accRef.current -= DT;
+        stepped = true;
+      }
+
+      // The first frame after start() has no elapsed time and so no step. A
+      // cursor that has just arrived has not pushed anything yet, so the
+      // figure would read as settled and the loop would quit before the
+      // hover force ever ran: only judge settling after a step.
+      if (stepped && dragRef.current === null) {
+        // Nothing is being held and the wobble has died out: land exactly on
+        // the rest pose and give the frame loop back.
+        if (!hoverActiveRef.current && settled()) {
+          const rest = restRef.current;
+          for (let i = 0; i < N; i++) {
+            posRef.current[i] = [rest[i][0], rest[i][1]];
+            velRef.current[i] = [0, 0];
+          }
+          paint();
+          rafRef.current = null;
+          return;
+        }
+        // Pushed aside by a cursor that has stopped moving: stay where the
+        // push balances the springs, and wait for the next pointermove.
+        if (hoverActiveRef.current && held()) {
+          paint();
+          rafRef.current = null;
+          return;
+        }
+      }
+
+      paint();
+      rafRef.current = requestAnimationFrame(tick);
+    },
+    [integrate, settled, held, paint, toSvg],
+  );
+
+  const start = useCallback(() => {
+    if (rafRef.current !== null) return;
+    prevRef.current = 0;
+    accRef.current = 0;
+    rafRef.current = requestAnimationFrame(tick);
+  }, [tick]);
+
+  useEffect(() => stop, [stop]);
 
   const onPointerDown = (index: number) => (e: React.PointerEvent) => {
     e.preventDefault();
@@ -357,6 +469,62 @@ export default function PoseFigure() {
       window.removeEventListener("blur", blur);
     };
   }, [release]);
+
+  // Hover is tracked on the whole window, not the SVG: the push reaches past
+  // the figure's own box, and the arms already overhang it. The loop is only
+  // woken when the cursor is within reach of the skeleton's bounding box, or
+  // when it is leaving a push behind. Touch has no hover, and a finger
+  // scrolling past the figure should not shove it.
+  useEffect(() => {
+    const wake = () => {
+      const client = hoverClientRef.current;
+      if (hoverActiveRef.current) {
+        start();
+        return;
+      }
+      if (!client) return;
+      const p = toSvg(client.x, client.y);
+      if (!p) return;
+      let minX = Infinity;
+      let minY = Infinity;
+      let maxX = -Infinity;
+      let maxY = -Infinity;
+      for (const [x, y] of posRef.current) {
+        minX = Math.min(minX, x);
+        minY = Math.min(minY, y);
+        maxX = Math.max(maxX, x);
+        maxY = Math.max(maxY, y);
+      }
+      if (
+        p[0] > minX - HOVER_RADIUS &&
+        p[0] < maxX + HOVER_RADIUS &&
+        p[1] > minY - HOVER_RADIUS &&
+        p[1] < maxY + HOVER_RADIUS
+      ) {
+        start();
+      }
+    };
+    const move = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      hoverClientRef.current = { x: e.clientX, y: e.clientY };
+      wake();
+    };
+    const leave = () => {
+      hoverClientRef.current = null;
+      wake();
+    };
+    const root = document.documentElement;
+    window.addEventListener("pointermove", move);
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("blur", leave);
+    root.addEventListener("pointerleave", leave);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("scroll", wake);
+      window.removeEventListener("blur", leave);
+      root.removeEventListener("pointerleave", leave);
+    };
+  }, [start, toSvg]);
 
   const endDrag = (e: React.PointerEvent) => release(e.pointerId);
 
