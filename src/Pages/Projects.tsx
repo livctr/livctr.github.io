@@ -5,9 +5,9 @@ import type { ReactNode } from "react";
 const projects: { date: string; name: string; href: string; desc: ReactNode }[] = [
   {
     date: "Dec 2026",
-    name: "VICTOR.md",
-    href: "/blog/victor",
-    desc: "Things I find useful to know.",
+    name: "Agentic human motion and interaction generation",
+    href: "/blog/agentic-hoi",
+    desc: "This is what happens when you ask an LLM to generate physically plausible human-object interactions for 100 activities of daily living.",
   },
   {
     date: "Mar 2026",
@@ -44,7 +44,7 @@ const projects: { date: string; name: string; href: string; desc: ReactNode }[] 
 export default function Projects() {
   return (
     <section id="projects" className="projects--section main--section">
-      <h2 className="section--label">Projects / Misc.</h2>
+      <h2 className="section--label">Misc.</h2>
       {projects.map((p) => (
         <div key={p.href} className="project">
           <span className="project--date">{p.date}</span>

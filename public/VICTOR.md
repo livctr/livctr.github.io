@@ -18,7 +18,7 @@ This Markdown file is aimed mainly towards college and high school students. Las
 ## Domain-specific mid-training
 - Use university catalogs to figure out what counts as "fundamental knowledge" vs. specialized knowledge. Make sure your fundamentals are very strong. I did [Caltech's EE intelligent systems track](https://catalog.caltech.edu/current/information-for-undergraduate-students/graduation-requirements-all-options/electrical-engineering-option-ee/#ee-intelligent-systems-track-requirements).
 - [Computer Vision: Algorithms and Applications](https://szeliski.org/Book/): Highly recommend for learning computer vision.
-- [Reinforcement Learning: An Introduction](http://incompleteideas.net/book/RLbook2020.pdf): I found this a bit difficult to understand. Frankly, I think chapters 1-4 and chapter 13 are enough for getting the gist of things.
+- [Reinforcement Learning: An Introduction](http://incompleteideas.net/book/RLbook2020.pdf): I found this a bit difficult to understand. Frankly, I think chapters 1-4 and chapter 13 are enough for getting the gist of things. The RL here is more geared towards control problems rather than the RL post-training for LLMs. Nevertheless, the book provides a solid way to conceptualize RL.
 - Learning cloud (AWS or Google Cloud) is very useful.
 - Many other things: Use search or ask an LLM for "course recommendations for <topic>." Generally, LLMs have high recall and low precision, so you can use that as a starting point.
 

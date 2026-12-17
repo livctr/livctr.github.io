@@ -5,17 +5,6 @@ import MarkdownRenderer from "../Components/MarkdownRenderer";
 export default function Victor() {
   return (
     <section className="main--section">
-      <nav className="content--nav">
-        <a href="/" className="content--nav--link">← Home</a>
-        <a
-          href="/VICTOR.md"
-          className="content--nav--link"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Raw ↗
-        </a>
-      </nav>
       <MarkdownRenderer filePath="/VICTOR.md" />
     </section>
   );

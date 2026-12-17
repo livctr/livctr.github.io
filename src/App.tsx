@@ -11,6 +11,7 @@ import Projects from "./Pages/Projects";
    them. */
 const Notebook = lazy(() => import("./Pages/Notebook"));
 const Victor = lazy(() => import("./Pages/Victor"));
+const AgenticHoi = lazy(() => import("./Pages/AgenticHoi"));
 
 /* `doc` widens the text track and drops the pose figure: a notebook is long
    and code-heavy, and a figure pinned to the last line of a 35-cell page is
@@ -65,6 +66,16 @@ function App() {
           <Layout figure={false} footer={false}>
             <Suspense fallback={<div className="markdown-loading">Loading...</div>}>
               <Victor />
+            </Suspense>
+          </Layout>
+        }
+      />
+      <Route
+        path="/blog/agentic-hoi"
+        element={
+          <Layout doc footer={false}>
+            <Suspense fallback={<div className="markdown-loading">Loading...</div>}>
+              <AgenticHoi />
             </Suspense>
           </Layout>
         }

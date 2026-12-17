@@ -1,0 +1,1641 @@
+{
+ "overall": {
+  "n_scenarios": 100,
+  "n_verified": 79,
+  "n_verified_80": 77,
+  "mean_verified": 90.11,
+  "mean_all": 71.19,
+  "built": "2026-12-14 21:37"
+ },
+ "topics": [
+  {
+   "name": "Kitchen and meals",
+   "categories": [
+    {
+     "name": "Food Preparation",
+     "ids": [
+      "peel_carrot",
+      "microwave_leftovers",
+      "make_toast",
+      "spread_jam",
+      "burner_stir",
+      "slice_tomato",
+      "kettle_fill",
+      "pasta_bag",
+      "rice_to_pot",
+      "crack_egg"
+     ]
+    },
+    {
+     "name": "Meal Setup & Cleanup",
+     "ids": [
+      "set_place_setting",
+      "dry_pot_towel",
+      "unload_glasses",
+      "load_plate_dishwasher",
+      "wash_mug",
+      "plastic_wrap",
+      "scrape_scraps"
+     ]
+    },
+    {
+     "name": "Eating & Drinking",
+     "ids": [
+      "drink_water",
+      "juice_straw",
+      "cereal_milk",
+      "peel_banana",
+      "soda_pour",
+      "yogurt_spoon"
+     ]
+    },
+    {
+     "name": "Groceries & Storage",
+     "ids": [
+      "chip_bag_clip",
+      "milk_to_fridge",
+      "produce_to_crisper",
+      "cans_in_pantry"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Housekeeping",
+   "categories": [
+    {
+     "name": "Cleaning",
+     "ids": [
+      "wipe_spill",
+      "replace_trash_bag",
+      "sweep_floor",
+      "wring_sponge",
+      "clean_mirror",
+      "sweep_crumbs",
+      "scrub_toilet",
+      "dust_bookshelf"
+     ]
+    },
+    {
+     "name": "Tidying & Organizing",
+     "ids": [
+      "shoes_on_rack",
+      "shelve_book",
+      "toys_in_lidded_bin",
+      "hang_coat",
+      "fold_blanket",
+      "utensils_in_drawer"
+     ]
+    },
+    {
+     "name": "Laundry",
+     "ids": [
+      "fold_towel",
+      "hang_wet_shirt",
+      "washer_to_dryer",
+      "load_washer",
+      "pair_socks"
+     ]
+    },
+    {
+     "name": "Home Maintenance",
+     "ids": [
+      "reset_gfci",
+      "lamp_bulb",
+      "remote_batteries",
+      "cabinet_knob"
+     ]
+    },
+    {
+     "name": "Plant Care",
+     "ids": [
+      "water_plant",
+      "trim_leaves"
+     ]
+    },
+    {
+     "name": "Pet Care",
+     "ids": [
+      "scoop_litter",
+      "pet_water_bowl",
+      "dog_food_bowl"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Personal care",
+   "categories": [
+    {
+     "name": "Hygiene & Grooming",
+     "ids": [
+      "hang_hand_towel",
+      "refill_soap",
+      "floss_cut",
+      "toothpaste_brush",
+      "hair_dryer"
+     ]
+    },
+    {
+     "name": "Bathing",
+     "ids": [
+      "close_shower_curtain",
+      "fill_bathtub",
+      "wash_basin"
+     ]
+    },
+    {
+     "name": "Toileting",
+     "ids": [
+      "replace_tp_roll",
+      "toilet_flush"
+     ]
+    },
+    {
+     "name": "Dressing",
+     "ids": [
+      "take_out_sweater",
+      "hang_shirt",
+      "tie_shoelaces",
+      "zip_jacket"
+     ]
+    },
+    {
+     "name": "Medication & Health",
+     "ids": [
+      "split_pill",
+      "liquid_medicine",
+      "pill_organizer",
+      "unwrap_bandage"
+     ]
+    },
+    {
+     "name": "Sleep & Rest",
+     "ids": [
+      "close_curtains",
+      "make_bed",
+      "pillowcase"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Getting around and safety",
+   "categories": [
+    {
+     "name": "Mobility & Transfers",
+     "ids": [
+      "push_in_chair",
+      "open_lever_door",
+      "open_sliding_door"
+     ]
+    },
+    {
+     "name": "Leaving the Home",
+     "ids": [
+      "close_umbrella",
+      "bottle_backpack",
+      "pack_handbag"
+     ]
+    },
+    {
+     "name": "Safety & Security",
+     "ids": [
+      "burner_off_pot",
+      "close_window",
+      "door_locks"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Work, leisure and others",
+   "categories": [
+    {
+     "name": "Communication & Technology",
+     "ids": [
+      "phone_charger",
+      "earbuds_in_case",
+      "fridge_note"
+     ]
+    },
+    {
+     "name": "Finances & Paperwork",
+     "ids": [
+      "wallet_card_cash",
+      "file_bill",
+      "open_envelope"
+     ]
+    },
+    {
+     "name": "Work & Study",
+     "ids": [
+      "sharpen_pencil",
+      "laptop_charger",
+      "staple_papers"
+     ]
+    },
+    {
+     "name": "Leisure & Hobbies",
+     "ids": [
+      "tv_remote",
+      "open_book",
+      "deck_from_box"
+     ]
+    },
+    {
+     "name": "Caring for Others",
+     "ids": [
+      "baby_bottle",
+      "sippy_cup",
+      "pack_lunch_bag"
+     ]
+    }
+   ]
+  }
+ ],
+ "levels": {
+  "L3": "Solved and verified",
+  "L1": "Feasible, not solved",
+  "L0": "Authored, physics pending",
+  "None": "Idea only"
+ },
+ "scenarios": [
+  {
+   "id": "drink_water",
+   "title": "Unscrew a water bottle, pour 3/4 of a cup, re-screw the cap",
+   "adl": "ADL-001",
+   "adl_task": "Pour water into a cup",
+   "category": "Eating & Drinking",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 90.97,
+   "events": "16/16",
+   "replay": true,
+   "duration_s": 102.9
+  },
+  {
+   "id": "tv_remote",
+   "title": "Turn on the TV with the remote (ADL-096)",
+   "adl": "ADL-096",
+   "adl_task": "Turn on the TV with the remote",
+   "category": "Leisure & Hobbies",
+   "topic": "Work, leisure and others",
+   "level": "L3",
+   "status": "implemented",
+   "score": 81.33,
+   "events": "9/9",
+   "replay": true,
+   "duration_s": 25.284
+  },
+  {
+   "id": "set_place_setting",
+   "title": "Set a place setting",
+   "adl": "ADL-011",
+   "adl_task": "Set a place setting",
+   "category": "Meal Setup & Cleanup",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 88.19,
+   "events": "10/10",
+   "replay": true,
+   "duration_s": 58.15
+  },
+  {
+   "id": "water_plant",
+   "title": "Water a houseplant",
+   "adl": "ADL-028",
+   "adl_task": "Water a houseplant",
+   "category": "Plant Care",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 91.83,
+   "events": "9/9",
+   "replay": true,
+   "duration_s": 19.0
+  },
+  {
+   "id": "shoes_on_rack",
+   "title": "Put shoes on the shoe rack",
+   "adl": "ADL-071",
+   "adl_task": "Put shoes on the shoe rack",
+   "category": "Tidying & Organizing",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 91.41,
+   "events": "6/6",
+   "replay": true,
+   "duration_s": 23.434
+  },
+  {
+   "id": "sharpen_pencil",
+   "title": "Sharpen a pencil",
+   "adl": "ADL-097",
+   "adl_task": "Sharpen a pencil",
+   "category": "Work & Study",
+   "topic": "Work, leisure and others",
+   "level": "L3",
+   "status": "implemented",
+   "score": 93.04,
+   "events": "9/9",
+   "replay": true,
+   "duration_s": 65.266
+  },
+  {
+   "id": "hang_hand_towel",
+   "title": "Hang a hand towel on the towel bar",
+   "adl": "ADL-038",
+   "adl_task": "Hang a hand towel on the towel ring",
+   "category": "Hygiene & Grooming",
+   "topic": "Personal care",
+   "level": "L3",
+   "status": "implemented",
+   "score": 88.68,
+   "events": "6/6",
+   "replay": true,
+   "duration_s": 27.834
+  },
+  {
+   "id": "close_curtains",
+   "title": "Close the bedroom curtains",
+   "adl": "ADL-100",
+   "adl_task": "Close the bedroom curtains",
+   "category": "Sleep & Rest",
+   "topic": "Personal care",
+   "level": "L3",
+   "status": "implemented",
+   "score": 90.05,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 18.55
+  },
+  {
+   "id": "close_shower_curtain",
+   "title": "Close the shower curtain",
+   "adl": "ADL-040",
+   "adl_task": "Close the shower curtain",
+   "category": "Bathing",
+   "topic": "Personal care",
+   "level": "L3",
+   "status": "implemented",
+   "score": 88.78,
+   "events": "6/6",
+   "replay": true,
+   "duration_s": 23.0
+  },
+  {
+   "id": "fold_towel",
+   "title": "Fold a towel in half lengthwise and then in thirds",
+   "adl": "ADL-017",
+   "adl_task": "Fold a bath towel",
+   "category": "Laundry",
+   "topic": "Housekeeping",
+   "level": "L1",
+   "status": "implemented",
+   "score": 50.61,
+   "events": "5/8",
+   "replay": true,
+   "duration_s": 43.15
+  },
+  {
+   "id": "wipe_spill",
+   "title": "Wipe up a spill on the counter",
+   "adl": "ADL-015",
+   "adl_task": "Wipe up a spill on the counter",
+   "category": "Cleaning",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 97.99,
+   "events": "9/9",
+   "replay": true,
+   "duration_s": 40.2
+  },
+  {
+   "id": "peel_carrot",
+   "title": "Peel a carrot",
+   "adl": "ADL-050",
+   "adl_task": "Peel a carrot",
+   "category": "Food Preparation",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 97.24,
+   "events": "9/9",
+   "replay": true,
+   "duration_s": 57.884
+  },
+  {
+   "id": "split_pill",
+   "title": "Split a pill with a pill cutter",
+   "adl": "ADL-061",
+   "adl_task": "Split a pill with a pill cutter",
+   "category": "Medication & Health",
+   "topic": "Personal care",
+   "level": "L3",
+   "status": "implemented",
+   "score": 95.36,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 41.0
+  },
+  {
+   "id": "chip_bag_clip",
+   "title": "Close a chip bag with a bag clip",
+   "adl": "ADL-077",
+   "adl_task": "Close a chip bag with a bag clip",
+   "category": "Groceries & Storage",
+   "topic": "Kitchen and meals",
+   "level": "L1",
+   "status": "implemented",
+   "score": 49.16,
+   "events": "4/7",
+   "replay": true,
+   "duration_s": 41.0
+  },
+  {
+   "id": "take_out_sweater",
+   "title": "Take a sweater out of the dresser",
+   "adl": "ADL-043",
+   "adl_task": "Take a sweater out of the dresser",
+   "category": "Dressing",
+   "topic": "Personal care",
+   "level": "L3",
+   "status": "implemented",
+   "score": 91.77,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 57.5
+  },
+  {
+   "id": "replace_trash_bag",
+   "title": "Replace the kitchen trash bag",
+   "adl": "ADL-016",
+   "adl_task": "Replace the kitchen trash bag",
+   "category": "Cleaning",
+   "topic": "Housekeeping",
+   "level": "L0",
+   "status": "pending_physics",
+   "replay": true,
+   "scene_only": true
+  },
+  {
+   "id": "push_in_chair",
+   "title": "Push in a dining chair",
+   "adl": "ADL-046",
+   "adl_task": "Push in a dining chair",
+   "category": "Mobility & Transfers",
+   "topic": "Getting around and safety",
+   "level": "L3",
+   "status": "implemented",
+   "score": 98.4,
+   "events": "6/6",
+   "replay": true,
+   "duration_s": 9.734
+  },
+  {
+   "id": "milk_to_fridge",
+   "title": "Put a milk carton in the fridge",
+   "adl": "ADL-020",
+   "adl_task": "Put a milk carton in the fridge",
+   "category": "Groceries & Storage",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 84.52,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 41.0
+  },
+  {
+   "id": "open_lever_door",
+   "title": "Open a lever-handle door",
+   "adl": "ADL-007",
+   "adl_task": "Open a lever-handle door",
+   "category": "Mobility & Transfers",
+   "topic": "Getting around and safety",
+   "level": "L3",
+   "status": "implemented",
+   "score": 98.23,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 7.0
+  },
+  {
+   "id": "burner_off_pot",
+   "title": "Turn off the burner and turn the pot handle inward",
+   "adl": "ADL-086",
+   "adl_task": "Turn off the burner and turn the pot handle inward",
+   "category": "Safety & Security",
+   "topic": "Getting around and safety",
+   "level": "L3",
+   "status": "implemented",
+   "score": 89.11,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 23.716
+  },
+  {
+   "id": "make_bed",
+   "title": "Make the bed",
+   "adl": "ADL-031",
+   "adl_task": "Make the bed",
+   "category": "Sleep & Rest",
+   "topic": "Personal care",
+   "level": "L0",
+   "status": "pending_physics",
+   "replay": true,
+   "scene_only": true
+  },
+  {
+   "id": "reset_gfci",
+   "title": "Reset a tripped GFCI outlet",
+   "adl": "ADL-085",
+   "adl_task": "Reset a tripped GFCI outlet",
+   "category": "Home Maintenance",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 98.3,
+   "events": "5/5",
+   "replay": true,
+   "duration_s": 7.366
+  },
+  {
+   "id": "fill_bathtub",
+   "title": "Plug the tub and fill it with warm water",
+   "adl": "ADL-041",
+   "adl_task": "Plug the tub and fill it with warm water",
+   "category": "Bathing",
+   "topic": "Personal care",
+   "level": "L3",
+   "status": "implemented",
+   "score": 94.58,
+   "events": "6/6",
+   "replay": true,
+   "duration_s": 525.084
+  },
+  {
+   "id": "hang_wet_shirt",
+   "title": "Hang a wet shirt on a drying rack",
+   "adl": "ADL-069",
+   "adl_task": "Hang a wet shirt on a drying rack",
+   "category": "Laundry",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 94.52,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 38.034
+  },
+  {
+   "id": "produce_to_crisper",
+   "title": "Put produce in the fridge crisper drawer",
+   "adl": "ADL-078",
+   "adl_task": "Put produce in the fridge crisper drawer",
+   "category": "Groceries & Storage",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 80.34,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 79.516
+  },
+  {
+   "id": "microwave_leftovers",
+   "title": "Microwave a bowl of leftovers",
+   "adl": "ADL-052",
+   "adl_task": "Microwave a bowl of leftovers",
+   "category": "Food Preparation",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 84.74,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 45.934
+  },
+  {
+   "id": "lamp_bulb",
+   "title": "Change the bulb in a table lamp",
+   "adl": "ADL-083",
+   "adl_task": "Change the bulb in a table lamp",
+   "category": "Home Maintenance",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 90.32,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 154.516
+  },
+  {
+   "id": "phone_charger",
+   "title": "Plug a phone into its charger",
+   "adl": "ADL-021",
+   "adl_task": "Plug a phone into its charger",
+   "category": "Communication & Technology",
+   "topic": "Work, leisure and others",
+   "level": "L3",
+   "status": "implemented",
+   "score": 94.92,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 12.384
+  },
+  {
+   "id": "laptop_charger",
+   "title": "Open a laptop and plug in its charger",
+   "adl": "ADL-098",
+   "adl_task": "Open a laptop and plug in its charger",
+   "category": "Work & Study",
+   "topic": "Work, leisure and others",
+   "level": "L3",
+   "status": "implemented",
+   "score": 92.44,
+   "events": "9/9",
+   "replay": true,
+   "duration_s": 13.934
+  },
+  {
+   "id": "shelve_book",
+   "title": "Shelve a book on the bookshelf",
+   "adl": "ADL-072",
+   "adl_task": "Shelve a book on the bookshelf",
+   "category": "Tidying & Organizing",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 84.18,
+   "events": "6/6",
+   "replay": true,
+   "duration_s": 25.116
+  },
+  {
+   "id": "refill_soap",
+   "title": "Refill the hand soap dispenser",
+   "adl": "ADL-036",
+   "adl_task": "Refill the hand soap dispenser",
+   "category": "Hygiene & Grooming",
+   "topic": "Personal care",
+   "level": "L3",
+   "status": "implemented",
+   "score": 70.94,
+   "events": "10/12",
+   "replay": true,
+   "duration_s": 136.834
+  },
+  {
+   "id": "make_toast",
+   "title": "Make toast",
+   "adl": "ADL-008",
+   "adl_task": "Make toast",
+   "category": "Food Preparation",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 92.31,
+   "events": "5/5",
+   "replay": true,
+   "duration_s": 19.134
+  },
+  {
+   "id": "cans_in_pantry",
+   "title": "Put canned goods in the pantry",
+   "adl": "ADL-076",
+   "adl_task": "Put canned goods in the pantry",
+   "category": "Groceries & Storage",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 87.38,
+   "events": "10/10",
+   "replay": true,
+   "duration_s": 59.95
+  },
+  {
+   "id": "juice_straw",
+   "title": "Insert a straw into a juice box",
+   "adl": "ADL-032",
+   "adl_task": "Insert a straw into a juice box",
+   "category": "Eating & Drinking",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 98.39,
+   "events": "9/9",
+   "replay": true,
+   "duration_s": 31.217
+  },
+  {
+   "id": "toys_in_lidded_bin",
+   "title": "Put toys into a lidded toy bin",
+   "adl": "ADL-073",
+   "adl_task": "Put toys into a lidded toy bin",
+   "category": "Tidying & Organizing",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 82.53,
+   "events": "10/10",
+   "replay": true,
+   "duration_s": 57.15
+  },
+  {
+   "id": "open_book",
+   "title": "Open a book to the bookmarked page",
+   "adl": "ADL-029",
+   "adl_task": "Open a book to the bookmarked page",
+   "category": "Leisure & Hobbies",
+   "topic": "Work, leisure and others",
+   "level": "L3",
+   "status": "implemented",
+   "score": 84.19,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 22.066
+  },
+  {
+   "id": "hang_coat",
+   "title": "Hang a coat on a wall hook",
+   "adl": "ADL-074",
+   "adl_task": "Hang a coat on a wall hook",
+   "category": "Tidying & Organizing",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 90.49,
+   "events": "6/6",
+   "replay": true,
+   "duration_s": 27.6
+  },
+  {
+   "id": "dry_pot_towel",
+   "title": "Dry a pot with a dish towel",
+   "adl": "ADL-057",
+   "adl_task": "Dry a pot with a dish towel",
+   "category": "Meal Setup & Cleanup",
+   "topic": "Kitchen and meals",
+   "level": "L1",
+   "status": "implemented",
+   "score": 67.16,
+   "events": "7/8",
+   "replay": true,
+   "duration_s": 151.5
+  },
+  {
+   "id": "baby_bottle",
+   "title": "Assemble a baby bottle",
+   "adl": "ADL-027",
+   "adl_task": "Assemble a baby bottle",
+   "category": "Caring for Others",
+   "topic": "Work, leisure and others",
+   "level": "L3",
+   "status": "implemented",
+   "score": 89.12,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 47.55
+  },
+  {
+   "id": "open_sliding_door",
+   "title": "Open a sliding patio door",
+   "adl": "ADL-047",
+   "adl_task": "Open a sliding patio door",
+   "category": "Mobility & Transfers",
+   "topic": "Getting around and safety",
+   "level": "L3",
+   "status": "implemented",
+   "score": 94.64,
+   "events": "6/6",
+   "replay": true,
+   "duration_s": 13.184
+  },
+  {
+   "id": "staple_papers",
+   "title": "Staple a stack of papers",
+   "adl": "ADL-030",
+   "adl_task": "Staple a stack of papers",
+   "category": "Work & Study",
+   "topic": "Work, leisure and others",
+   "level": "L3",
+   "status": "implemented",
+   "score": 90.56,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 29.2
+  },
+  {
+   "id": "wallet_card_cash",
+   "title": "Put a card and cash into a wallet",
+   "adl": "ADL-081",
+   "adl_task": "Put a card and cash into a wallet",
+   "category": "Finances & Paperwork",
+   "topic": "Work, leisure and others",
+   "level": "L3",
+   "status": "implemented",
+   "score": 82.74,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 62.7
+  },
+  {
+   "id": "earbuds_in_case",
+   "title": "Put wireless earbuds back in their case",
+   "adl": "ADL-079",
+   "adl_task": "Put wireless earbuds back in their case",
+   "category": "Communication & Technology",
+   "topic": "Work, leisure and others",
+   "level": "L3",
+   "status": "implemented",
+   "score": 91.13,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 39.916
+  },
+  {
+   "id": "sweep_floor",
+   "title": "Sweep the kitchen floor",
+   "adl": "ADL-065",
+   "adl_task": "Sweep the kitchen floor",
+   "category": "Cleaning",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 84.84,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 91.0
+  },
+  {
+   "id": "unload_glasses",
+   "title": "Unload clean glasses from the dishwasher",
+   "adl": "ADL-056",
+   "adl_task": "Unload clean glasses from the dishwasher",
+   "category": "Meal Setup & Cleanup",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 86.56,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 49.75
+  },
+  {
+   "id": "load_plate_dishwasher",
+   "title": "Load a plate into the dishwasher",
+   "adl": "ADL-013",
+   "adl_task": "Load a plate into the dishwasher",
+   "category": "Meal Setup & Cleanup",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 97.25,
+   "events": "5/5",
+   "replay": true,
+   "duration_s": 23.766
+  },
+  {
+   "id": "wash_mug",
+   "title": "Hand-wash a mug",
+   "adl": "ADL-012",
+   "adl_task": "Hand-wash a mug",
+   "category": "Meal Setup & Cleanup",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 85.16,
+   "events": "8/9",
+   "replay": true,
+   "duration_s": 122.284
+  },
+  {
+   "id": "spread_jam",
+   "title": "Spread jam on bread",
+   "adl": "ADL-010",
+   "adl_task": "Spread jam on bread",
+   "category": "Food Preparation",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 91.21,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 89.4
+  },
+  {
+   "id": "cereal_milk",
+   "title": "Pour a bowl of cereal with milk",
+   "adl": "ADL-033",
+   "adl_task": "Pour a bowl of cereal with milk",
+   "category": "Eating & Drinking",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 88.84,
+   "events": "9/9",
+   "replay": true,
+   "duration_s": 135.384
+  },
+  {
+   "id": "scoop_litter",
+   "title": "Scoop the litter box",
+   "adl": "ADL-091",
+   "adl_task": "Scoop the litter box",
+   "category": "Pet Care",
+   "topic": "Housekeeping",
+   "level": "L1",
+   "status": "implemented",
+   "replay": true,
+   "scene_only": true
+  },
+  {
+   "id": "deck_from_box",
+   "title": "Take a deck of cards out of its box",
+   "adl": "ADL-095",
+   "adl_task": "Take a deck of cards out of its box",
+   "category": "Leisure & Hobbies",
+   "topic": "Work, leisure and others",
+   "level": "L3",
+   "status": "implemented",
+   "score": 89.18,
+   "events": "6/6",
+   "replay": true,
+   "duration_s": 31.0
+  },
+  {
+   "id": "fold_blanket",
+   "title": "Fold a throw blanket and drape it on the couch",
+   "adl": "ADL-075",
+   "adl_task": "Fold a throw blanket and drape it on the couch",
+   "category": "Tidying & Organizing",
+   "topic": "Housekeeping",
+   "level": "L0",
+   "status": "pending_physics",
+   "replay": true,
+   "scene_only": true
+  },
+  {
+   "id": "utensils_in_drawer",
+   "title": "Put clean utensils away",
+   "adl": "ADL-019",
+   "adl_task": "Put clean utensils away",
+   "category": "Tidying & Organizing",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 82.16,
+   "events": "12/12",
+   "replay": true,
+   "duration_s": 57.484
+  },
+  {
+   "id": "wring_sponge",
+   "title": "Wring out a sponge and put it in the caddy",
+   "adl": "ADL-064",
+   "adl_task": "Wring out a sponge and put it in the caddy",
+   "category": "Cleaning",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 85.1,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 17.416
+  },
+  {
+   "id": "burner_stir",
+   "title": "Turn down the burner and stir a pot",
+   "adl": "ADL-054",
+   "adl_task": "Turn down the burner and stir a pot",
+   "category": "Food Preparation",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 95.77,
+   "events": "10/10",
+   "replay": true,
+   "duration_s": 36.384
+  },
+  {
+   "id": "remote_batteries",
+   "title": "Replace batteries in a TV remote",
+   "adl": "ADL-023",
+   "adl_task": "Replace batteries in a TV remote",
+   "category": "Home Maintenance",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 93.83,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 62.217
+  },
+  {
+   "id": "slice_tomato",
+   "title": "Slice a tomato",
+   "adl": "ADL-049",
+   "adl_task": "Slice a tomato",
+   "category": "Food Preparation",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 94.23,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 60.684
+  },
+  {
+   "id": "peel_banana",
+   "title": "Peel a banana",
+   "adl": "ADL-002",
+   "adl_task": "Peel a banana",
+   "category": "Eating & Drinking",
+   "topic": "Kitchen and meals",
+   "level": "L1",
+   "status": "implemented",
+   "score": 30.77,
+   "events": "4/9",
+   "replay": true,
+   "duration_s": 79.184
+  },
+  {
+   "id": "close_window",
+   "title": "Close and lock a window",
+   "adl": "ADL-087",
+   "adl_task": "Close and lock a window",
+   "category": "Safety & Security",
+   "topic": "Getting around and safety",
+   "level": "L3",
+   "status": "implemented",
+   "score": 97.6,
+   "events": "4/4",
+   "replay": true,
+   "duration_s": 14.5
+  },
+  {
+   "id": "trim_leaves",
+   "title": "Trim dead leaves off a houseplant",
+   "adl": "ADL-094",
+   "adl_task": "Trim dead leaves off a houseplant",
+   "category": "Plant Care",
+   "topic": "Housekeeping",
+   "level": "L1",
+   "status": "implemented",
+   "score": 85.66,
+   "events": "6/6",
+   "replay": true,
+   "duration_s": 91.0
+  },
+  {
+   "id": "kettle_fill",
+   "title": "Fill an electric kettle and turn it on",
+   "adl": "ADL-053",
+   "adl_task": "Fill an electric kettle and turn it on",
+   "category": "Food Preparation",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 96.58,
+   "events": "12/12",
+   "replay": true,
+   "duration_s": 35.266
+  },
+  {
+   "id": "pasta_bag",
+   "title": "Cut open a bag of pasta and pour it into a pot",
+   "adl": "ADL-009",
+   "adl_task": "Cut open a bag of pasta and pour it into a pot",
+   "category": "Food Preparation",
+   "topic": "Kitchen and meals",
+   "level": "L1",
+   "status": "implemented",
+   "replay": true,
+   "scene_only": true
+  },
+  {
+   "id": "replace_tp_roll",
+   "title": "Replace the toilet paper roll",
+   "adl": "ADL-006",
+   "adl_task": "Replace the toilet paper roll",
+   "category": "Toileting",
+   "topic": "Personal care",
+   "level": "L3",
+   "status": "implemented",
+   "score": 89.86,
+   "events": "4/4",
+   "replay": true,
+   "duration_s": 26.284
+  },
+  {
+   "id": "toilet_flush",
+   "title": "Lower the seat and lid and flush",
+   "adl": "ADL-045",
+   "adl_task": "Lower the seat and lid and flush",
+   "category": "Toileting",
+   "topic": "Personal care",
+   "level": "L3",
+   "status": "implemented",
+   "score": 94.82,
+   "events": "6/6",
+   "replay": true,
+   "duration_s": 18.55
+  },
+  {
+   "id": "file_bill",
+   "title": "File a bill in the desk drawer",
+   "adl": "ADL-082",
+   "adl_task": "File a bill in the desk drawer",
+   "category": "Finances & Paperwork",
+   "topic": "Work, leisure and others",
+   "level": "L3",
+   "status": "implemented",
+   "score": 94.22,
+   "events": "6/6",
+   "replay": true,
+   "duration_s": 23.05
+  },
+  {
+   "id": "hang_shirt",
+   "title": "Hang a button-up shirt on a hanger",
+   "adl": "ADL-005",
+   "adl_task": "Hang a button-up shirt on a hanger",
+   "category": "Dressing",
+   "topic": "Personal care",
+   "level": "L0",
+   "status": "pending_physics",
+   "replay": true,
+   "scene_only": true
+  },
+  {
+   "id": "washer_to_dryer",
+   "title": "Move wet clothes from the washer to the dryer",
+   "adl": "ADL-070",
+   "adl_task": "Move wet clothes from the washer to the dryer",
+   "category": "Laundry",
+   "topic": "Housekeeping",
+   "level": "L1",
+   "status": "implemented",
+   "replay": true,
+   "scene_only": true
+  },
+  {
+   "id": "plastic_wrap",
+   "title": "Cover a bowl of leftovers with plastic wrap",
+   "adl": "ADL-058",
+   "adl_task": "Cover a bowl of leftovers with plastic wrap",
+   "category": "Meal Setup & Cleanup",
+   "topic": "Kitchen and meals",
+   "level": "L0",
+   "status": "pending_physics",
+   "replay": true,
+   "scene_only": true
+  },
+  {
+   "id": "floss_cut",
+   "title": "Pull and cut a length of dental floss",
+   "adl": "ADL-037",
+   "adl_task": "Pull and cut a length of dental floss",
+   "category": "Hygiene & Grooming",
+   "topic": "Personal care",
+   "level": "L3",
+   "status": "implemented",
+   "score": 78.87,
+   "events": "4/5",
+   "replay": true,
+   "duration_s": 31.0
+  },
+  {
+   "id": "pet_water_bowl",
+   "title": "Refill the pet's water bowl",
+   "adl": "ADL-090",
+   "adl_task": "Refill the pet's water bowl",
+   "category": "Pet Care",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 95.42,
+   "events": "10/10",
+   "replay": true,
+   "duration_s": 32.85
+  },
+  {
+   "id": "load_washer",
+   "title": "Load a front-loading washer",
+   "adl": "ADL-018",
+   "adl_task": "Load a front-loading washer",
+   "category": "Laundry",
+   "topic": "Housekeeping",
+   "level": "L1",
+   "status": "implemented",
+   "score": 66.7,
+   "events": "4/5",
+   "replay": true,
+   "duration_s": 101.0
+  },
+  {
+   "id": "pair_socks",
+   "title": "Pair and fold socks",
+   "adl": "ADL-068",
+   "adl_task": "Pair and fold socks",
+   "category": "Laundry",
+   "topic": "Housekeeping",
+   "level": "L0",
+   "status": "pending_physics",
+   "replay": true,
+   "scene_only": true
+  },
+  {
+   "id": "pillowcase",
+   "title": "Put a pillowcase on a pillow",
+   "adl": "ADL-099",
+   "adl_task": "Put a pillowcase on a pillow",
+   "category": "Sleep & Rest",
+   "topic": "Personal care",
+   "level": "L0",
+   "status": "pending_physics",
+   "replay": true,
+   "scene_only": true
+  },
+  {
+   "id": "liquid_medicine",
+   "title": "Pour liquid medicine into a dosing cup",
+   "adl": "ADL-059",
+   "adl_task": "Pour liquid medicine into a dosing cup",
+   "category": "Medication & Health",
+   "topic": "Personal care",
+   "level": "L3",
+   "status": "implemented",
+   "score": 83.52,
+   "events": "10/11",
+   "replay": true,
+   "duration_s": 95.2
+  },
+  {
+   "id": "sippy_cup",
+   "title": "Fill a sippy cup and snap on the lid",
+   "adl": "ADL-092",
+   "adl_task": "Fill a sippy cup and snap on the lid",
+   "category": "Caring for Others",
+   "topic": "Work, leisure and others",
+   "level": "L3",
+   "status": "implemented",
+   "score": 87.56,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 124.55
+  },
+  {
+   "id": "close_umbrella",
+   "title": "Close an umbrella and fasten its strap",
+   "adl": "ADL-088",
+   "adl_task": "Close an umbrella and fasten its strap",
+   "category": "Leaving the Home",
+   "topic": "Getting around and safety",
+   "level": "L1",
+   "status": "implemented",
+   "score": 82.15,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 97.0
+  },
+  {
+   "id": "clean_mirror",
+   "title": "Clean the bathroom mirror",
+   "adl": "ADL-063",
+   "adl_task": "Clean the bathroom mirror",
+   "category": "Cleaning",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 94.47,
+   "events": "10/10",
+   "replay": true,
+   "duration_s": 88.566
+  },
+  {
+   "id": "cabinet_knob",
+   "title": "Tighten a loose cabinet knob",
+   "adl": "ADL-084",
+   "adl_task": "Tighten a loose cabinet knob",
+   "category": "Home Maintenance",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 87.0,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 121.0
+  },
+  {
+   "id": "scrape_scraps",
+   "title": "Scrape leftovers into the trash",
+   "adl": "ADL-055",
+   "adl_task": "Scrape leftovers into the trash",
+   "category": "Meal Setup & Cleanup",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 85.2,
+   "events": "9/9",
+   "replay": true,
+   "duration_s": 76.0
+  },
+  {
+   "id": "fridge_note",
+   "title": "Write a note and stick it on the fridge",
+   "adl": "ADL-080",
+   "adl_task": "Write a note and stick it on the fridge",
+   "category": "Communication & Technology",
+   "topic": "Work, leisure and others",
+   "level": "L3",
+   "status": "implemented",
+   "score": 85.48,
+   "events": "6/6",
+   "replay": true,
+   "duration_s": 64.517
+  },
+  {
+   "id": "tie_shoelaces",
+   "title": "Tie a sneaker's shoelaces",
+   "adl": "ADL-042",
+   "adl_task": "Tie a sneaker's shoelaces",
+   "category": "Dressing",
+   "topic": "Personal care",
+   "level": "L0",
+   "status": "pending_physics",
+   "replay": true,
+   "scene_only": true
+  },
+  {
+   "id": "toothpaste_brush",
+   "title": "Put toothpaste on a toothbrush",
+   "adl": "ADL-003",
+   "adl_task": "Put toothpaste on a toothbrush",
+   "category": "Hygiene & Grooming",
+   "topic": "Personal care",
+   "level": "L3",
+   "status": "implemented",
+   "score": 93.51,
+   "events": "6/6",
+   "replay": true,
+   "duration_s": 61.0
+  },
+  {
+   "id": "soda_pour",
+   "title": "Open a can of soda and pour it into a glass",
+   "adl": "ADL-035",
+   "adl_task": "Open a can of soda and pour it into a glass",
+   "category": "Eating & Drinking",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 92.86,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 39.816
+  },
+  {
+   "id": "door_locks",
+   "title": "Lock the front door for the night",
+   "adl": "ADL-024",
+   "adl_task": "Lock the front door for the night",
+   "category": "Safety & Security",
+   "topic": "Getting around and safety",
+   "level": "L3",
+   "status": "implemented",
+   "score": 99.5,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 20.034
+  },
+  {
+   "id": "dog_food_bowl",
+   "title": "Fill the dog's food bowl",
+   "adl": "ADL-026",
+   "adl_task": "Fill the dog's food bowl",
+   "category": "Pet Care",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 92.91,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 40.784
+  },
+  {
+   "id": "sweep_crumbs",
+   "title": "Sweep crumbs off the table",
+   "adl": "ADL-062",
+   "adl_task": "Sweep crumbs off the table",
+   "category": "Cleaning",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 97.49,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 48.084
+  },
+  {
+   "id": "wash_basin",
+   "title": "Fill a wash basin with warm water",
+   "adl": "ADL-004",
+   "adl_task": "Fill a wash basin with warm water",
+   "category": "Bathing",
+   "topic": "Personal care",
+   "level": "L3",
+   "status": "implemented",
+   "score": 97.6,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 44.2
+  },
+  {
+   "id": "scrub_toilet",
+   "title": "Scrub the toilet bowl",
+   "adl": "ADL-067",
+   "adl_task": "Scrub the toilet bowl",
+   "category": "Cleaning",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 80.36,
+   "events": "7/8",
+   "replay": true,
+   "duration_s": 91.0
+  },
+  {
+   "id": "zip_jacket",
+   "title": "Zip up a jacket",
+   "adl": "ADL-044",
+   "adl_task": "Zip up a jacket",
+   "category": "Dressing",
+   "topic": "Personal care",
+   "level": "L0",
+   "status": "pending_physics",
+   "replay": true,
+   "scene_only": true
+  },
+  {
+   "id": "rice_to_pot",
+   "title": "Measure a cup of rice into a pot",
+   "adl": "ADL-051",
+   "adl_task": "Measure a cup of rice into a pot",
+   "category": "Food Preparation",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 90.86,
+   "events": "10/10",
+   "replay": true,
+   "duration_s": 61.0
+  },
+  {
+   "id": "pill_organizer",
+   "title": "Fill a weekly pill organizer",
+   "adl": "ADL-014",
+   "adl_task": "Fill a weekly pill organizer",
+   "category": "Medication & Health",
+   "topic": "Personal care",
+   "level": "L3",
+   "status": "implemented",
+   "score": 90.17,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 90.284
+  },
+  {
+   "id": "open_envelope",
+   "title": "Open an envelope and remove the letter",
+   "adl": "ADL-022",
+   "adl_task": "Open an envelope and remove the letter",
+   "category": "Finances & Paperwork",
+   "topic": "Work, leisure and others",
+   "level": "L3",
+   "status": "implemented",
+   "score": 90.16,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 76.0
+  },
+  {
+   "id": "hair_dryer",
+   "title": "Put away a hair dryer",
+   "adl": "ADL-039",
+   "adl_task": "Put away a hair dryer",
+   "category": "Hygiene & Grooming",
+   "topic": "Personal care",
+   "level": "L1",
+   "status": "implemented",
+   "score": 49.75,
+   "events": "5/8",
+   "replay": true,
+   "duration_s": 61.0
+  },
+  {
+   "id": "crack_egg",
+   "title": "Crack an egg into a bowl",
+   "adl": "ADL-048",
+   "adl_task": "Crack an egg into a bowl",
+   "category": "Food Preparation",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 89.46,
+   "events": "9/9",
+   "replay": true,
+   "duration_s": 55.634
+  },
+  {
+   "id": "unwrap_bandage",
+   "title": "Unwrap an adhesive bandage",
+   "adl": "ADL-060",
+   "adl_task": "Unwrap an adhesive bandage",
+   "category": "Medication & Health",
+   "topic": "Personal care",
+   "level": "L1",
+   "status": "implemented",
+   "score": 80.17,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 76.0
+  },
+  {
+   "id": "yogurt_spoon",
+   "title": "Open a yogurt cup and take a spoonful",
+   "adl": "ADL-034",
+   "adl_task": "Open a yogurt cup and take a spoonful",
+   "category": "Eating & Drinking",
+   "topic": "Kitchen and meals",
+   "level": "L3",
+   "status": "implemented",
+   "score": 84.96,
+   "events": "7/7",
+   "replay": true,
+   "duration_s": 46.684
+  },
+  {
+   "id": "bottle_backpack",
+   "title": "Fill a water bottle and pack it in a backpack",
+   "adl": "ADL-089",
+   "adl_task": "Fill a water bottle and pack it in a backpack",
+   "category": "Leaving the Home",
+   "topic": "Getting around and safety",
+   "level": "L3",
+   "status": "implemented",
+   "score": 89.54,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 117.8
+  },
+  {
+   "id": "pack_lunch_bag",
+   "title": "Pack a child's lunch bag",
+   "adl": "ADL-093",
+   "adl_task": "Pack a child's lunch bag",
+   "category": "Caring for Others",
+   "topic": "Work, leisure and others",
+   "level": "L3",
+   "status": "implemented",
+   "score": 87.5,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 76.584
+  },
+  {
+   "id": "pack_handbag",
+   "title": "Pack wallet, keys, and phone into a bag",
+   "adl": "ADL-025",
+   "adl_task": "Pack wallet, keys, and phone into a bag",
+   "category": "Leaving the Home",
+   "topic": "Getting around and safety",
+   "level": "L3",
+   "status": "implemented",
+   "score": 80.32,
+   "events": "9/9",
+   "replay": true,
+   "duration_s": 91.0
+  },
+  {
+   "id": "dust_bookshelf",
+   "title": "Dust a bookshelf",
+   "adl": "ADL-066",
+   "adl_task": "Dust a bookshelf",
+   "category": "Cleaning",
+   "topic": "Housekeeping",
+   "level": "L3",
+   "status": "implemented",
+   "score": 91.48,
+   "events": "8/8",
+   "replay": true,
+   "duration_s": 34.884
+  }
+ ]
+}

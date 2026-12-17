@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 interface MarkdownRendererProps {
   filePath: string;
+  /* Optional per-page element overrides (e.g. a page that plays videos). */
+  components?: Components;
 }
 
-const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ filePath }) => {
+const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ filePath, components }) => {
   const [content, setContent] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>('');
@@ -41,7 +43,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ filePath }) => {
 
   return (
     <div className="markdown-content">
-      <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>{content}</ReactMarkdown>
     </div>
   );
 };
