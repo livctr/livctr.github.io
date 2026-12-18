@@ -1,0 +1,1 @@
+import{j as r}from"./index-D67782mo.js";import{M as t}from"./MarkdownRenderer-zEnm7xpO.js";import"./index-B6oUyhol.js";function s(){return r.jsx("section",{className:"main--section",children:r.jsx(t,{filePath:"/VICTOR.md"})})}export{s as default};
