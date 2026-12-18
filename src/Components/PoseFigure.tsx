@@ -14,10 +14,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * nothing and shows no motion at all.
  *
  * A mouse passing near the figure, within HOVER_RADIUS of any joint or bone,
- * pushes the nearby joints gently away from it, so the skeleton shies from the
- * cursor and wobbles as it sweeps through. Hovering never changes the pose; a
- * cursor that stops still leaves the figure held a little off its rest pose,
- * and the frame loop stops there too until the cursor moves again.
+ * draws the nearby joints toward it, so a keypoint leans out to meet a cursor
+ * reaching for it and the skeleton wobbles as the cursor sweeps through.
+ * Hovering never changes the pose; a cursor that stops still leaves the figure
+ * held a little off its rest pose, and the frame loop stops there too until
+ * the cursor moves again.
  */
 
 // --- COCO-17 ---------------------------------------------------------------
@@ -135,16 +136,20 @@ const SETTLED_FORCE = STIFFNESS * SETTLED_POS;
 const MAX_RELEASE_VEL = 900;
 
 // --- Hover -----------------------------------------------------------------
-// A cursor within HOVER_RADIUS of a bone pushes that bone's endpoints straight
-// away from it. Over the middle half of the bone both ends take the full push,
-// so the bone shifts as a whole; toward one end the far joint's share tapers
-// to nothing. The push fades as (1 - d/R)^2, so it is zero at the edge of the
-// radius and the figure never pops as the cursor crosses it. A cursor right on
-// a joint holds it about 3 units (~6px) off rest, inside the 6.5-unit hit
-// disc, so a joint still stays under the cursor that reaches for it.
+// A cursor within HOVER_RADIUS of a bone pulls the nearest point on that bone
+// toward it, by a force of HOVER_PULL * gap * (1 - gap/R)^2: like a spring to
+// the cursor up close, fading to zero at the edge of the radius so the figure
+// never pops as the cursor crosses it. Over the middle half of the bone both
+// ends take the full pull, so the bone bows over as a whole; toward one end
+// the far joint's share tapers to nothing, and at a joint it is that joint
+// alone that reaches out. A wrist closes about half the gap to a still cursor
+// up to 10 units off, and is drawn into grabbing range from 12 (~26px, nearly
+// twice its 6.5-unit hit disc). HOVER_PULL stays under 3 * STIFFNESS, as steep
+// as the pull ever gets against a joint's own spring, so the dot leans smoothly
+// rather than snapping onto the cursor.
 
-const HOVER_RADIUS = 14; // figure units, ~30px at the default width
-const HOVER_FORCE = 1400;
+const HOVER_RADIUS = 18; // figure units, ~39px at the default width
+const HOVER_PULL = 500;
 
 export default function PoseFigure() {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -210,16 +215,16 @@ export default function PoseFigure() {
       fy[b] -= BONE_STIFFNESS * dy;
     }
 
-    // Each joint takes the strongest push of the bones it belongs to, not the
-    // sum, so a joint where four bones meet is pushed no harder than the
+    // Each joint takes the strongest pull of the bones it belongs to, not the
+    // sum, so a joint where four bones meet is pulled no harder than the
     // middle of a single bone.
     const hover = dragIndex < 0 ? hoverRef.current : null;
     let hovered = false;
     if (hover) {
       const [cx, cy] = hover;
-      const push = new Float64Array(N);
-      const ux = new Float64Array(N);
-      const uy = new Float64Array(N);
+      const pull = new Float64Array(N);
+      const px = new Float64Array(N);
+      const py = new Float64Array(N);
       for (let e = 0; e < EDGES.length; e++) {
         const [a, b] = EDGES[e];
         const ex = pos[b][0] - pos[a][0];
@@ -232,30 +237,30 @@ export default function PoseFigure() {
                 Math.min(1, ((cx - pos[a][0]) * ex + (cy - pos[a][1]) * ey) / len2),
               )
             : 0;
-        const dx = pos[a][0] + t * ex - cx;
-        const dy = pos[a][1] + t * ey - cy;
+        // From the nearest point on the bone to the cursor.
+        const dx = cx - (pos[a][0] + t * ex);
+        const dy = cy - (pos[a][1] + t * ey);
         const d = Math.hypot(dx, dy);
-        if (d >= HOVER_RADIUS || d < 1e-6) continue;
+        if (d >= HOVER_RADIUS) continue;
+        hovered = true;
         const k = 1 - d / HOVER_RADIUS;
-        const f = HOVER_FORCE * k * k;
-        const fa = f * Math.min(1, 2 * (1 - t));
-        const fb = f * Math.min(1, 2 * t);
-        if (fa > push[a]) {
-          push[a] = fa;
-          ux[a] = dx / d;
-          uy[a] = dy / d;
+        const s = HOVER_PULL * k * k; // times the gap vector: zero at the cursor
+        const sa = s * Math.min(1, 2 * (1 - t));
+        const sb = s * Math.min(1, 2 * t);
+        if (sa * d > pull[a]) {
+          pull[a] = sa * d;
+          px[a] = sa * dx;
+          py[a] = sa * dy;
         }
-        if (fb > push[b]) {
-          push[b] = fb;
-          ux[b] = dx / d;
-          uy[b] = dy / d;
+        if (sb * d > pull[b]) {
+          pull[b] = sb * d;
+          px[b] = sb * dx;
+          py[b] = sb * dy;
         }
       }
       for (let i = 0; i < N; i++) {
-        if (push[i] === 0) continue;
-        hovered = true;
-        fx[i] += push[i] * ux[i];
-        fy[i] += push[i] * uy[i];
+        fx[i] += px[i];
+        fy[i] += py[i];
       }
     }
     hoverActiveRef.current = hovered;
@@ -357,7 +362,7 @@ export default function PoseFigure() {
       }
 
       // The first frame after start() has no elapsed time and so no step. A
-      // cursor that has just arrived has not pushed anything yet, so the
+      // cursor that has just arrived has not pulled anything yet, so the
       // figure would read as settled and the loop would quit before the
       // hover force ever ran: only judge settling after a step.
       if (stepped && dragRef.current === null) {
@@ -373,8 +378,8 @@ export default function PoseFigure() {
           rafRef.current = null;
           return;
         }
-        // Pushed aside by a cursor that has stopped moving: stay where the
-        // push balances the springs, and wait for the next pointermove.
+        // Drawn aside by a cursor that has stopped moving: stay where the
+        // pull balances the springs, and wait for the next pointermove.
         if (hoverActiveRef.current && held()) {
           paint();
           rafRef.current = null;
@@ -470,11 +475,11 @@ export default function PoseFigure() {
     };
   }, [release]);
 
-  // Hover is tracked on the whole window, not the SVG: the push reaches past
+  // Hover is tracked on the whole window, not the SVG: the pull reaches past
   // the figure's own box, and the arms already overhang it. The loop is only
   // woken when the cursor is within reach of the skeleton's bounding box, or
-  // when it is leaving a push behind. Touch has no hover, and a finger
-  // scrolling past the figure should not shove it.
+  // when it is leaving a pull behind. Touch has no hover, and a finger
+  // scrolling past the figure should not tug at it.
   useEffect(() => {
     const wake = () => {
       const client = hoverClientRef.current;
